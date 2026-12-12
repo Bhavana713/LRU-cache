@@ -19,7 +19,7 @@ function accessLRU(key) {
     lruCache.delete(key);
     lruCache.add(key);
   } else {
-    if(lruCache.size >= cap) {
+    if(lruCache.size >= capacity) {
       const old = lruCache.keys().next().value;
       lruCache.delete(old);
     }
@@ -34,8 +34,8 @@ function accessFIFO(key) {
     fifoHits++;
 
   } else {
-     if(fifoCache.size >= cap) {
-      old = fifoCache.keys().next().value;
+     if(fifoCache.size >= capacity) {
+      const old = fifoCache.keys().next().value;
       fifoCache.delete(old);
 
 
@@ -48,15 +48,15 @@ function accessFIFO(key) {
 function accessLFU(key) {
   if(capacity <= 0) return;
 
-  if(lruCache.has(key)) {
-    lruHits++;
+  if(lfuCache.has(key)) {
+    lfuHits++;
 
     const count = lfuCache.get(key) + 1;
     lfuCache.delete(key);
     lfuCache.set(key, count);
   }
   else {
-    if (lfuCache.size >= cap) {
+    if (lfuCache.size >= capacity) {
     let minFrequency = Infinity;
     let evictKey = null;
 
