@@ -1,7 +1,7 @@
 const lines = require("fs").readFileSync(0, "utf8").split("\n");
 // TODO (cache-basics): implement per the lesson description.
 
-let cap = 0;
+let capacity = 0;
 let lruHits = 0;
 const lruCache = new Set();
 
@@ -13,7 +13,7 @@ let  lfuHits = 0;
 
 
 function accessLRU(key) {
-  if(cap <= 0) return;
+  if(capacity <= 0) return;
   if(lruCache.has(key)) {
     lruHits++;
     lruCache.delete(key);
@@ -28,7 +28,7 @@ function accessLRU(key) {
 }
 
 function accessFIFO(key) {
-  if(cap <= 0) return;
+  if(capacity <= 0) return;
 
   if(fifoCache.has(key)) {
     fifoHits++;
@@ -46,7 +46,7 @@ function accessFIFO(key) {
 }
 
 function accessLFU(key) {
-  if(cap <= 0) return;
+  if(capacity <= 0) return;
 
   if(lruCache.has(key)) {
     lruHits++;
@@ -80,7 +80,7 @@ for (const line of lines) {
   const [cmd, arg] = trimmed.split(/\s+/);
 
   if (cmd === "CAP") {
-    cap = Number(arg);
+    capacity = Number(arg);
     lruCache.clear();
     fifoCache.clear();
     lfuCache.clear();
