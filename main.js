@@ -55,7 +55,8 @@ function accessLFU(key) {
     lfuCache.delete(key);
     lfuCache.set(key, count);
   }
-  else (lfuCache.size() >= cap) {
+  else {
+    if (lfuCache.size() >= cap) {
     let minFrequency = Infinity;
     let evictKey = null;
 
@@ -69,6 +70,7 @@ function accessLFU(key) {
     lfuCache.delete(evictKey);
   }
   lfuCache.set(key, 1);
+  }
 }
 
 for (const line of lines) {
