@@ -80,7 +80,7 @@ for (const line of lines) {
   const [cmd, arg] = trimmed.split(/\s+/);
 
   if (cmd === "CAP") {
-    capacity = Number(arg);
+    cap = Number(arg);
     lruCache.clear();
     fifoCache.clear();
     lfuCache.clear();
